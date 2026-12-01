@@ -17,7 +17,7 @@
 | 帧率 | ✅ 稳态 16.3–17.6 ms/帧 = **57–61 fps**；114 样本中位 18.2 ms（54.9 fps） |
 | 状态栏注入（电池避让挖孔） | ✅ 日志 + 肉眼双重确认 |
 | 键盘右侧被裁 ~45 px | ❌ 未解决（已排除两个假设） |
-| 音频 / WiFi | ⏸ 卡在 SCM/PIL，探针已写好，结果未出 |
+| 音频 / WiFi | 音频 ✅ 已可用；WiFi ⏸ 2026-12-02 正式收敛（两次受控 boot 均 FAIL，详见 [终态声明](docs/WIFI-CLOSEOUT-2026-12-02.md)） |
 
 ---
 
@@ -157,7 +157,7 @@ module_uuid = uuid5(NAMESPACE_URL, "picasso:statusbar:" + cdhash_hex)
 所以它既不按 `hw.machine` 选模板，也不按逻辑宽度算。下一步是在 SpringBoard 注入里打印
 `UIScreen.bounds / nativeBounds / scale / nativeScale`，看 1125 这个数到底从哪来。
 
-### 音频 / WiFi
+### 音频 / WiFi（历史结论，WiFi 已更新于 2026-12-02）
 
 两者共用同一道门：ADSP 与 WCN3990 的固件必须经 **PIL / TrustZone** 鉴权才能启动，而内核里
 SCM 客户端是 0（`scm_call` / `qcom_scm` / `pas_init` 字符串出现 0 次，设备树无 `qcom,scm`）。
